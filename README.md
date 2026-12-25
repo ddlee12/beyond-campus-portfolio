@@ -1,59 +1,60 @@
-# Beyond CampUS · 문제 정의에서 실제 서비스 운영까지
+# Beyond CampUS · From product question to a live service
 
-**“학생과 가족의 조건에 맞는 판단 자료를 먼저 제공하면, 필요한 가족이 더 구체적인 상담을 선택할 것이다.”**
+**Hypothesis: giving families a report grounded in their circumstances could help them make a more informed study-abroad decision and prepare for a consultation.**
 
-[실제 서비스](https://beyondcampus.co.kr/) · [대표 개선 사례](https://danny-product-demos.dlee21.chatgpt.site/beyond-campus.html) · [공개 사례 페이지 코드](demo/index.html)
+[Live service · Korean](https://beyondcampus.co.kr/) · [Delivery improvement case · Korean](https://danny-product-demos.dlee21.chatgpt.site/beyond-campus.html) · [Public case-page source](demo/index.html)
 
-## 1분 체험
+## One-minute review
 
-실제 서비스에서 무료 리포트의 구성과 상담으로 이어지는 흐름을 확인하세요. 개인 정보를 제출하지 않아도 랜딩의 예시 리포트와 서비스 설명을 볼 수 있습니다.
+Open the live service to see the sample report and the path to a consultation. You can review the landing page, sample report and service explanation without submitting personal information. The service targets Korean families and uses Korean UI.
 
-## 내 역할
+## My role
 
-개인 사업의 제품 소유자로 고객 문제, 설문·리포트 구조, 사용자 흐름, 상담 연결, 운영 요구사항과 수용 기준을 정의했습니다. AI 개발 도구를 활용해 구현·배포·개선 과정을 진행했습니다.
+As the owner of this personal business, I defined the customer problem, questionnaire and report structure, user journey, consultation path, operational requirements and acceptance criteria. I used AI development tools throughout implementation, deployment and iteration.
 
-| 제품 판단 | 이유 | 받아들인 제약 |
+| Product decision | Rationale | Trade-off |
 | --- | --- | --- |
-| 학교 추천보다 가족의 의사결정부터 | 학생 강점·교육환경·시점·가족 조건을 함께 살펴야 함 | 설문만으로 진학 결과를 보장할 수 없음 |
-| 리포트로 가치를 먼저 전달 | 상담 전에 자신의 조건을 이해할 수 있도록 | 리포트 생성·전달의 운영 비용 |
-| 부모·학생의 관점 차이 다루기 | 가족 대화의 출발점 제공 | 응답자 한 명의 관점과 비교 가능한 응답을 구분 |
-| 발송 성공을 별도 확인 | 신청 완료와 결과 수신은 다른 단계 | 오류·재시도·관리자 확인 흐름 필요 |
+| Start with the family's decision, ahead of school recommendations | Consider student strengths, environment, timing and family constraints together | A questionnaire cannot guarantee an education outcome |
+| Deliver a useful report before a consultation | Help families understand their circumstances first | Report generation and delivery add operating costs |
+| Account for parent and student perspectives | Provide a starting point for family discussion | Distinguish a single respondent's view from paired responses |
+| Track delivery separately from submission | A submitted request does not mean the result was received | Requires retries, exception handling and operator review |
 
-## 대표 개선: 생성 이후 전달 실패까지 제품 범위로
+## Representative improvement: delivery is part of the product
 
-| 다룬 위험 | 소스에서 확인한 대응 |
+| Risk addressed | Implementation reviewed |
 | --- | --- |
-| 발송 실패 후 후속처리 누락 | 유형별 재시도 대기열 |
-| 응답 지연을 실패로 단정 | 전달 여부 불명확 상태 별도 처리 |
-| 동시 처리의 중복 발송 | 작업 점유 후 처리 |
-| 반복 실패·관리자 확인 누락 | 3회 상한과 새로운 주의 상태 집계 |
+| Failed delivery receives no follow-up | Retry queue based on failure type |
+| A delayed response is treated as a definite failure | Separate unknown-delivery state |
+| Concurrent jobs send duplicates | Acquire the job before processing |
+| Repeated failure goes unnoticed | Three-attempt cap and new-attention count |
 
-위 표는 실제 장애 발생 통계가 아닌, 구현이 다루는 실패 위험입니다.
+These are risks addressed by the design, not measured incident frequencies.
 
-### 확인 근거 · 2026-12-25
+### Evidence reviewed · December 25, 2026
 
-- 비공개 원본 커밋: `e524bc449bfc762b9e1b4bf179379f9c89dcfce1`
-- 직접 검토: `lib/report-retry.ts`, `scripts/check-report-retry.mjs`.
-- 실패 후 성공, 중복 발송 방지, 재시도 상한, 불명확 전달 조정, 권한·알림 중복 관련 테스트 시나리오가 존재합니다.
-- 이번 포트폴리오 작업에서 해당 통합 테스트를 실행하지 않았습니다. 고객의 실제 이메일 수신과 전환 효과도 이번 검증 범위에 포함하지 않았습니다.
+- Private source commit: `e524bc449bfc762b9e1b4bf179379f9c89dcfce1`.
+- Files reviewed: `lib/report-retry.ts`, `scripts/check-report-retry.mjs`.
+- Existing test scenarios cover recovery after failure, duplicate prevention, retry limits, unknown delivery, authorization and duplicate notifications.
+- This portfolio review did not execute that integration suite or verify real customer inboxes or conversion effects.
 
-### 공개 링크 확인 · 2026-12-26
+### Public link check · December 26, 2026
 
-공개 서비스 링크가 `https://beyondcampus.co.kr/`로 연결되고, 랜딩·예시 리포트·상담 안내가 표시되는 것을 브라우저에서 확인했습니다. 신청·메일 발송·결제는 실행하지 않았습니다.
+The service link opened `https://beyondcampus.co.kr/`, displaying the landing page, sample report and consultation information. No application, email or payment was submitted.
 
-## AI를 활용한 가설검증 관점
+## What this demonstrates
 
-이 사례는 화면 프로토타입을 넘어 서비스의 입력→결과→운영 흐름을 정의한 경험입니다. 공개 HTML은 사례 설명 페이지이고, 실제 운영 앱의 구현 코드는 비공개입니다. 기본 JavaScript 구현 범위는 [대시보드 코드](https://github.com/ddlee12/life-dashboard-portfolio)에서 확인할 수 있습니다.
+This case shows product ownership across input, result delivery and operations. The public HTML is a case-study page; the operational application's code remains private. For a small JavaScript implementation you can inspect directly, see the [dashboard prototype](https://github.com/ddlee12/life-dashboard-portfolio).
 
-## 다음 고객 가설 실험 · 아직 미실시
+## Proposed customer experiment · not yet run
 
-**질문:** 맞춤 리포트가 상담 전 자기 상황을 설명하는 데 도움이 되는가?
+**Question:** does the report help a family explain what they need to check before a consultation?
 
-- 먼저 목표 고객 5가정에게 예시 리포트를 보여주고, ‘우리 가족이 다음에 확인할 조건’을 말하도록 요청합니다.
-- 제안 기준: 4가정 이상이 구체적 조건을 설명하면 실제 응답 기반 리포트 사용 실험으로 진행합니다. 모호한 답이 많으면 리포트 첫 페이지의 판단·확인 조건을 수정합니다.
-- 이후 설문 시작→완료, 결과 수신, 상담 신청을 분리 측정합니다.
-- 이 기준과 절차는 향후 제안입니다. 전환·매출 개선을 이미 입증했다는 뜻은 아닙니다.
+- Show a sample report to five target families and ask each to describe the conditions they would investigate next.
+- Proposed decision rule: if four families identify specific conditions, proceed to a study using reports based on their own responses. If answers remain vague, revise the first-page recommendation and conditions first.
+- Then measure questionnaire starts, completions, result receipt and consultation requests separately.
 
-## 공개 범위
+This is a proposed experiment, not evidence of improved conversion or revenue.
 
-신청자 응답·리포트·연락처·API 키·DB·백업·운영 코드·원본 Git 이력은 공개하지 않습니다.
+## Public scope
+
+Applicant responses, reports, contact details, API keys, databases, backups, operational code and original Git history remain private.
