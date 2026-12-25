@@ -2,7 +2,7 @@
 
 **Hypothesis: giving families a report grounded in their circumstances could help them make a more informed study-abroad decision and prepare for a consultation.**
 
-[Live service · Korean](https://beyondcampus.co.kr/) · [Delivery improvement case · Korean](https://danny-product-demos.dlee21.chatgpt.site/beyond-campus.html) · [Public case-page source](demo/index.html)
+[Live service · Korean](https://beyondcampus.co.kr/) · [Delivery improvement case · English](https://danny-product-demos.dlee21.chatgpt.site/beyond-campus.html) · [Public case-page source](demo/index.html)
 
 ## One-minute review
 
